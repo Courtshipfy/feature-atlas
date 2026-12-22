@@ -1,0 +1,14 @@
+# Exported build output
+/build/
+/dist/
+
+# IDE private files
+.idea/
+.vscode/
+*.iml
+out/
+
+# OS private files
+.DS_Store
+Thumbs.db
+Desktop.ini

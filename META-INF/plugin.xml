@@ -1,0 +1,14 @@
+<idea-plugin>
+    <id>io.github.courtshipfy.featureatlas</id>
+    <name>Feature Atlas</name>
+    <version>0.1.0</version>
+    <vendor>Courtshipfy</vendor>
+    <idea-version since-build="263" until-build="263.*"/>
+    <description>Feature Atlas maps each module's responsibilities, state reads and writes, call relationships, and cursor following through local incremental analysis of plain C++ header/source pairs. Add module JSON files under .feature-atlas/modules and review one feature at a time.</description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.rider</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Feature Atlas" anchor="right"
+                    factoryClass="featureatlas.AtlasToolWindow"/>
+    </extensions>
+</idea-plugin>

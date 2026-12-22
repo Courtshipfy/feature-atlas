@@ -1,0 +1,90 @@
+{
+  "id": "cart",
+  "title": "Shopping Cart",
+  "className": "Cart",
+  "component": "src/Cart",
+  "groups": [
+    [
+      "discount",
+      "Discount lifecycle",
+      "When does the discount apply, and when does it expire?",
+      "ApplyDiscount stores the percent and minimum subtotal, then RefreshDiscount activates the discount only while the subtotal meets that minimum. Remove calls RefreshDiscount after shrinking or deleting a line, so removing an item can drop the subtotal below the threshold and make DiscountPercent return zero.",
+      "ApplyDiscount RefreshDiscount Remove DiscountPercent"
+    ],
+    [
+      "pricing",
+      "Items and totals",
+      "How do cart edits change the payable total?",
+      "Add merges quantities for an existing SKU and keeps that line's unit price. SubtotalCents sums every line, DiscountPercent exposes only the effective percent, and TotalCents subtracts the active discount. ClearDiscount resets the stored policy.",
+      "Add SubtotalCents DiscountPercent TotalCents ClearDiscount TotalItems Lines"
+    ]
+  ],
+  "descriptions": {
+    "discount": {
+      "ApplyDiscount": "Validates the percent and minimum subtotal, stores the policy, and re-checks whether it currently qualifies. Invalid input clears the discount.",
+      "RefreshDiscount": "Sets the active flag from the stored percent and whether the current subtotal reaches the stored threshold.",
+      "Remove": "Removes quantity from one SKU, drops the line when nothing remains, and immediately re-evaluates the discount so it expires if the subtotal falls short.",
+      "DiscountPercent": "Returns the stored percent only while the discount is active; otherwise returns zero."
+    },
+    "pricing": {
+      "Add": "Ignores invalid input, adds quantity to an existing SKU without changing its unit price, or appends a new line, then re-evaluates the discount.",
+      "ClearDiscount": "Forgets the stored percent, threshold, and active flag.",
+      "TotalItems": "Sums the quantities of all lines.",
+      "SubtotalCents": "Sums quantity times unit price across all lines, before any discount.",
+      "TotalCents": "Reads the subtotal and effective discount percent, then returns the discounted total in cents.",
+      "Lines": "Returns a read-only view of the cart lines."
+    }
+  },
+  "sections": {
+    "Remove": [
+      [
+        "discount",
+        "Reject empty requests",
+        "if (Quantity <= 0)"
+      ],
+      [
+        "discount",
+        "Find the matching line",
+        "for (std::size_t Index = 0; Index < Items.size(); ++Index)"
+      ],
+      [
+        "discount",
+        "Shrink or drop the line",
+        "if (Items[Index].Quantity > Quantity)"
+      ],
+      [
+        "discount",
+        "Re-evaluate the discount",
+        "RefreshDiscount();"
+      ]
+    ],
+    "TotalCents": [
+      [
+        "pricing",
+        "Read subtotal and effective percent",
+        "const int Subtotal = SubtotalCents();"
+      ],
+      [
+        "pricing",
+        "Apply the discount",
+        "return Subtotal - Subtotal * Percent / 100;"
+      ]
+    ]
+  },
+  "baseline": {
+    "ApplyDiscount": "6592a15b04511867351974d8c4979fd5e09752e52787e203ddd27546427d3e2c",
+    "RefreshDiscount": "208986b388cfbdda9462922184d5ba0236e263dbef0120a8612bfe02a295e773",
+    "Remove": "8fb50f1083a6c5a7dd7f06d03986cf5c78a063facd6e8f0207a6bae897d3ca65",
+    "DiscountPercent": "f17fecd833b64f8951446b8d3bd80e412e8c9f8472fb97a573fd515b5309c3a2",
+    "Add": "fc0c82a18003fcd7388c2ac0ff1221ed4ed36d8753f664e8ef5043040b3da453",
+    "ClearDiscount": "d221151b165e697c39fab414c7eff9d719ae9260768c9caf48de5903741d7363",
+    "TotalItems": "8f06dba9ca4c1e7d49ab6f3b4c3e89c9ff224b0953938d0fe4bcc1a2bff0dbac",
+    "SubtotalCents": "b52132e9722acb322f37bc90950d5b97bed22f11d12cd94eed0e44993779e661",
+    "TotalCents": "e22f4d193e925908195648ef573978ca64c0c6e1810325c780bd456647ceb057",
+    "Lines": "e9f8ce64208504af35e978e335cca56a5951473ac5ed08bdb84316c4a61573f7"
+  },
+  "inherited": [],
+  "receivers": [
+    "cart"
+  ]
+}
